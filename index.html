@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Department Contact Form</title>
+  <meta name="description" content="A contact section where visitors pick Sales, Support or Careers and the form changes its fields. Includes a map and a live office-open status.">
+  <meta name="author" content="MetaSkillGroup">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="contact">
+    <!-- Heading -->
+    <header class="contact__head">
+      <div class="brand">
+        <svg class="brand__logo" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="currentColor"/>
+          <path d="M10 26 L18 14 L23 21 L26 17 L31 26 Z" fill="#fff"/>
+          <circle cx="28" cy="12" r="3" fill="#fff"/>
+        </svg>
+        <span class="brand__name">Brightwave</span>
+      </div>
+      <h1>Get in touch</h1>
+      <p>Tell us who you want to reach and we will point you to the right team.</p>
+    </header>
+
+    <div class="contact__grid">
+      <!-- LEFT: form -->
+      <section class="card form-card" aria-labelledby="formTitle">
+        <h2 id="formTitle" class="sr-only">Contact form</h2>
+
+        <form id="contactForm" novalidate>
+          <p class="label-lg">Who do you want to reach?</p>
+          <!-- Department cards are rendered from config -->
+          <div id="picker" class="picker" role="group" aria-label="Choose a department"></div>
+
+          <div class="fields">
+            <div id="commonTop" class="fields__grid"></div>
+            <div id="deptFields" class="fields__grid"></div>
+            <div id="commonBottom" class="fields__grid"></div>
+          </div>
+
+          <button type="submit" class="btn" id="submitBtn">
+            <span class="btn__text">Send message</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+        <div id="success" class="success" hidden aria-live="polite">
+          <i class="fa-solid fa-circle-check success__icon"></i>
+          <h3 id="successTitle"></h3>
+          <p id="successText"></p>
+          <button type="button" class="btn btn--ghost" id="againBtn">Send another message</button>
+        </div>
+      </section>
+      <aside class="card info-card" aria-label="Office information">
+        <div class="map">
+          <iframe
+            title="Office location map"
+            src="https://maps.google.com/maps?q=Connaught+Place,+New+Delhi&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div class="info">
+          <div class="status-row">
+            <h3>Our office</h3>
+            <span id="badge" class="badge badge--closed">Checking…</span>
+          </div>
+          <p id="statusNote" class="status-note"></p>
+
+          <p class="address">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>12 Brightwave Tower, Connaught Place,<br>New Delhi, 110001</span>
+          </p>
+
+          <ul id="hoursList" class="hours"></ul>
+          <p class="tz">All times are India Standard Time (IST)</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
